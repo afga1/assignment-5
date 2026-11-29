@@ -12,5 +12,218 @@ library(readr)
 
 dig.df <- read.csv("DIG.csv")
 head(dig.df)
-#Now this is a test
+colnames(dig.df)
+```
+
+## Shiny Dashboard
+
+```{r}
+library(shiny)
+library(shinydashboard)
+library(ggplot2)
+
+categorical_variables <- c("TRTMT", "RACE", "SEX", "EJFMETH", "RALES", "ELEVJVP", "PEDEMA", "RESTDYS", "EXERTDYS", "ACTLIMIT", "S3", "PULCONG", "FUNCTCLS", "CHFETIOL", "PREVMI", "ANGINA", "DIABETES", "HYPERTEN", "DIGUSE", "DIURTEK", "DIURET", "KSUPP", "ACEINHIB", "NITRATES", "HYDRAL", "VASOD", "CVD", "WHF", "DIG", "MI", "UANG", "STRK", "SVA", "VENA", "CREV", "OCVD", "RINF", "OTH", "HOSP", "DEATH", "REASON", "DWHF")
+
+#This is the start of the User Interface 
+
+ui <- dashboardPage(
+  
+  #This title can be changed later 
+  dashboardHeader(title = "The DIG Trial"),
+  
+  #This is for the sidebar, to naivgate between the two tabs
+  dashboardSidebar(sidebarMenu(menuItem("Dashboard", tabName = "dashboard", icon = icon("dashboard")), 
+                               # This bit is to have option to preview the dataset
+                               menuItem("Dataset", tabName = "dataset", icon = icon("table")))
+  ),
+  
+  dashboardBody(tabItems(
+    
+    # This is for investigating each variable in this dataset
+    tabItem(
+      tabName = "dashboard",
+      
+      fluidRow(
+        
+        #This is creating a box, for the plots to be within
+        box(
+          title = "Variable Distribution",
+          status = "primary",
+          solidHeader = T,
+          width = 8,
+          plotOutput("plot1", height = 250)
+        ),
+        
+        #This a box for interactive controls
+        box(
+          title = "Controls",
+          status = "primary",
+          solidHeader = TRUE,
+          width = 4,
+          
+          #Creating a dropdown menu
+          #I put the "AGE" variable as default, maybe patient ID should be first but again, this can be changed
+          selectInput(
+            "variable",
+            "Select a variable:",
+            choices = names(dig.df),
+            selected = "AGE"),
+          
+          # This is letting the user choose which type of plot, I have Histogram and Boxplot only as this is what agreed on
+          selectInput(
+            "plotType",
+            "Select Type of plot:",
+            choices = c("Histogram", "Boxplot") # I am only choosing two at the moment, as coding for the server gets complicated if more then two are choosen, see below.
+          ),
+          
+          #I don't know what width I the histograms to be, so I am letting the user decide. I choose random number ranges, primarily fr aesthetic reasons, but again, we can change this 
+          sliderInput(
+            "slider",
+            "Number of bins:",
+            min = 5,
+            max = 50,
+            value = 20
+          )
+        )
+      ),
+      
+      # Creating a box for generic descriptive statistics, we can correct another one later if we manage to get our machine learning algortihim outputs correct. 
+      fluidRow(
+        box(
+          title = "Summary Statistics",
+          status = "primary",
+          solidHeader = TRUE,
+          width = 10,
+          
+          #Display the summary statistics
+          verbatimTextOutput("summary")
+          #By the way, I got this from here https://rstudio.github.io/shinydashboard/structure.html, I will say a few more ideas to you in person
+        )
+      )
+    ),
+    #Creating a second tab, previewing the dataset here as well
+    tabItem(
+      tabName = "dataset",
+      h2("DIG Trial Dataset"),
+      
+      box(
+        title = "First 10 observations",
+        width = 10,
+        tableOutput("dataTable1")
+      )
+    )
+  )
+  )
+)
+
+
+#This is for the server - I below are multiple if and else functions, based on whether or not conditions were met for certain variables
+
+server <- function(input, output) {
+  
+  #To create a plot based on the variable selected
+  output$plot1 <- renderPlot({
+    # This is to check whether or not the variable is numerical
+    if(is.numeric(dig.df[[input$variable]])) {
+      
+      # this it produce a histogram for this variable if selected
+      
+      if (input$plotType == "Histogram") {
+        #using ggplot2 for this design
+        ggplot(dig.df, aes(x = .data[[input$variable]])) + geom_histogram(
+          bins = input$slider,
+          fill = "lightblue",
+          colour = "white",
+          na.rm = T
+        ) +
+          labs(
+            title = paste("Distribution of", input$variable),
+            x = input$variable,
+            y = "Frequency"
+          ) +
+          theme_light()
+      } else {
+        #If boxplot is selected, then I want to create a boxplot
+        #Again, I am using ggplot for this, so you can the design if you wish
+        ggplot(dig.df, aes(x = "", y = .data[[input$variable]])) +
+          geom_boxplot(
+            fill = "lightblue",
+            alpha = 0.4,
+            width = 0.4,
+            na.rm = T,
+          ) +
+          labs(
+            title = paste("Boxplot of", input$variable),
+            x = NULL,
+            y = input$variable,
+          ) +
+          theme_light()
+      } #NOTE: This is a new statement categorical variables, I have divided them into continuous and categorical, I still have to label the outcomes, but I will do it
+    } else {
+      # This is just for a bar chart, I think it is best for categorical variables, if have any other ideas let me know, ggplot is used again.
+      
+      ggplot(
+        dig.df, aes(x = .data[[input$variable]])) +
+        geom_bar(
+          fill = "lightblue",
+          colur = "white"
+        ) +
+        labs(
+          title = paste("Frequency of", input$variable),
+          x = input$variable,
+          y = "Count"
+        ) + theme_light()
+      
+    }
+    
+  }) 
+  #Now I want t calulcate the descriptive statistics for the summary table
+  
+  output$summary <- renderPrint({
+    
+    #I want to extract the selected variable from the dataset
+    variable <- dig.df[[input$variable]]
+    
+    #This is to display the summary statistic
+    print(summary(variable))
+    
+    #This is to calcualte the standard deviation of the  numerical variables only
+    #using cat() function instead of print for a cleaner finish, and \n is used to skip line for aesthetic reasons too.
+    if(is.numeric(variable)) {
+      cat("\nStandard Deviation:", sd(variable, na.rm = T))
+    }
+    
+    #Displaying the number of Observations, the ones which NA hasn't removed
+    cat("\nObservations Counted:", sum(!is.na(variable)))
+    
+    #I think it has also wise dispaly the number of missing Observations too, which are NA's
+    cat("\nNA Values:", sum(is.na(variable)))
+  }) #I am closing this render plot now, but I think we could change the NA's to NaN? What you think? I left is a NA at the moment but this can be changed
+  
+  output$dataTable1 <- renderTable({
+    head(dig.df, 10)
+  })
+  
+} #Server function is now closed, now in Rhelp there is more fucntions which I have used in this, it is https://shiny.posit.co/tutorial/ look through it if you have the time.
+
+shinyApp(ui, server)
+```
+
+```{r}
+library(cowplot)
+library(ggridges)
+library(sjPlot)
+library(tidyverse)
+library(haven)
+
+colnames(dig.df)
+
+head(dig.df)
+continuous_variables <- dig.df %>%
+  select(EJF_PER, CHESTX, BMI, KLEVEL, CREAT, DIGDOSER, CHFDUR, EXERTDYS, ACTLIMIT, S3, PULCONG, NSYM, HEARTRTE, DIABP, SYSBP, FUNCTCLS, CHFETIOL, DIGDOSE, CVDDAYS, WHFDAYS, DIGDAYS, MIDAYS, UANGDAYS, STRKDAYS, VENADAYS, CREVDAYS, OCVDDAYS, RINFDAYS, OTHDAYS, HOSPDAYS, NHOSP, DEATHDAY, DWHFDAYS)
+
+colnames(continuous_variables) 
+
+
+#Let me know what you think - has this file been saved
 ```
