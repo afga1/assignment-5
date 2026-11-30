@@ -15,10 +15,10 @@ dig.df <- read_csv("DIG.csv")
 
 #These continuous variables are saved like this for safe keeping.
 continuous_variables <- dig.df %>%
-select(EJF_PER, CHESTX, BMI, KLEVEL, CREAT, DIGDOSER, CHFDUR, EXERTDYS, ACTLIMIT, S3, 
-       PULCONG, NSYM, HEARTRTE, DIABP, SYSBP, FUNCTCLS, CHFETIOL, DIGDOSE, CVDDAYS, WHFDAYS, 
-       DIGDAYS, MIDAYS, UANGDAYS, STRKDAYS, VENADAYS, CREVDAYS, OCVDDAYS, RINFDAYS, OTHDAYS, 
-       HOSPDAYS, NHOSP, DEATHDAY, DWHFDAYS)
+  select(EJF_PER, CHESTX, BMI, KLEVEL, CREAT, DIGDOSER, CHFDUR, EXERTDYS, ACTLIMIT, S3, 
+         PULCONG, NSYM, HEARTRTE, DIABP, SYSBP, FUNCTCLS, CHFETIOL, DIGDOSE, CVDDAYS, WHFDAYS, 
+         DIGDAYS, MIDAYS, UANGDAYS, STRKDAYS, VENADAYS, CREVDAYS, OCVDDAYS, RINFDAYS, OTHDAYS, 
+         HOSPDAYS, NHOSP, DEATHDAY, DWHFDAYS)
 
 categorical_variables <- c("TRTMT", "RACE", "SEX", "EJFMETH", "RALES", "ELEVJVP", "PEDEMA", 
                            "RESTDYS", "EXERTDYS", "ACTLIMIT", "S3", "PULCONG", "FUNCTCLS", 
@@ -52,85 +52,85 @@ ui <- fluidPage(
     widths = c(2, 10), #It was way too big so I am making it smaller
     
     tabPanel("Summary Page",
+             
+             fluidRow(
+               
+               # Displaying the Distribution between the chosen variables
+               column(
+                 width = 8,
+                 
+                 h3("The Distribution of the Chosen Variable"),
+                 
+                 plotOutput("plot1", height = 250)
+               ),
+               
+               #Creating a dropdown menu
+               #I put the "AGE" variable as default.
+               column(width = 4, #Column size has to be adjusted to fit 
+                      
+                      selectInput(
+                        "variable",
+                        "Select a variable:",
+                        choices = names(dig.df),
+                        selected = "AGE"),
+                      
+                      # This is letting the user choose which type of plot, I have Histogram and Boxplot here
+                      selectInput(
+                        "plotType",
+                        "Select Type of plot:",
+                        choices = c("Histogram", "Boxplot") # I am only choosing two at the moment.
+                      ),
+                      
+                      #I don't know what width I the histograms to be, so I am letting the user decide.
+                      #After review, I have changed the bins to only appear with the histogram, this is possible with the conditionalPanel() function
+                      conditionalPanel(
+                        condition = "input.plotType == 'Histogram'",
+                        
+                        
+                        sliderInput(
+                          "slider",
+                          "Number of bins:",
+                          min = 5,
+                          max = 50,
+                          value = 20)
+                      )
+               )
+             ),
+             
+             # Creating a box for generic descriptive statistics.
+             fluidRow(
+               column(
+                 width = 10,
+                 h3("Summary Statistics"),
+                 
+                 #Display the summary statistics
+                 verbatimTextOutput("summary")
+                 #I got this from here https://rstudio.github.io/shinydashboard/structure.html.
+               )
+             )
+    ),
     
-    fluidRow(
+    #Creating the second tab for the Dataset preview
+    tabPanel(
+      "Preview of Dataset",
       
-      # Displaying the Distribution between the chosen variables
-      column(
-        width = 8,
-        
-        h3("The Distribution of the Chosen Variable"),
-        
-        plotOutput("plot1", height = 250)
-      ),
+      h2("DIG Trial Dataset"),
       
-      #Creating a dropdown menu
-      #I put the "AGE" variable as default.
-      column(width = 4, #Column size has to be adjusted to fit 
-      
-      selectInput(
-        "variable",
-        "Select a variable:",
-        choices = names(dig.df),
-        selected = "AGE"),
-      
-      # This is letting the user choose which type of plot, I have Histogram and Boxplot here
-      selectInput(
-        "plotType",
-        "Select Type of plot:",
-        choices = c("Histogram", "Boxplot") # I am only choosing two at the moment.
-      ),
-      
-      #I don't know what width I the histograms to be, so I am letting the user decide.
-      #After review, I have changed the bins to only appear with the histogram, this is possible with the conditionalPanel() function
-      conditionalPanel(
-        condition = "input.plotType == 'Histogram'",
-      
-      
+      #Found this from the mastering ShinyApp book. In Chapter 2.
       sliderInput(
-        "slider",
-        "Number of bins:",
-        min = 5,
-        max = 50,
-        value = 20)
-      )
+        "observations",
+        "Select the Range of Observations:",
+        min = 1,
+        max = nrow(dig.df),
+        value = c(1,10),
+        step = 1,
+        width = "100px"
+      ),
+      
+      #Output t display the variables
+      tableOutput("dataTable1")
     )
-  ),
-
-# Creating a box for generic descriptive statistics.
-fluidRow(
-  column(
-    width = 10,
-    h3("Summary Statistics"),
-    
-    #Display the summary statistics
-    verbatimTextOutput("summary")
-    #I got this from here https://rstudio.github.io/shinydashboard/structure.html.
   )
- )
-),
-
-#Creating the second tab for the Dataset preview
-tabPanel(
-  "Preview of Dataset",
-  
-  h2("DIG Trial Dataset"),
-  
-  #Found this from the mastering ShinyApp book. In Chapter 2.
-  sliderInput(
-    "observations",
-    "Select the Range of Observations:",
-    min = 1,
-    max = nrow(dig.df),
-    value = c(1,10),
-    step = 1,
-    width = "100px"
-  ),
-  
-  #Output t display the variables
-  tableOutput("dataTable1")
-  )
- )
 )
 
 #This is for the server - I below are multiple if and else functions, based on whether or not conditions were met for certain variables
@@ -224,6 +224,6 @@ server <- function(input, output) {
 
 shinyApp(ui, server)
 
-#An Edit fr Github push
-  
-  
+
+
+
