@@ -69,7 +69,8 @@ ui <- fluidPage(
     
     h3("The Purpose of this ShinyApp"),
     
-    p("Is to the user to explore the data in relation to the DIG Trial"),
+    p("Is to the user to explore the data in relation to the DIG Trial")
+    ),
     
     tabPanel("Summary Page",
              
