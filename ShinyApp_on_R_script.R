@@ -51,7 +51,7 @@ ui <- fluidPage(
     
     widths = c(2, 10), #It was way too big so I am making it smaller
     
-    tabPanel("Dashboard",
+    tabPanel("Summary Page",
     
     fluidRow(
       
@@ -112,7 +112,7 @@ fluidRow(
 
 #Creating the second tab for the Dataset preview
 tabPanel(
-  "Dataset",
+  "Preview of Dataset",
   
   h2("DIG Trial Dataset"),
   
@@ -224,5 +224,6 @@ server <- function(input, output) {
 
 shinyApp(ui, server)
 
+#An Edit fr Github push
   
   
