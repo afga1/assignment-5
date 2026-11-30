@@ -49,7 +49,27 @@ ui <- fluidPage(
   #Here, I am creating a sidebar to navigate between the two panels
   navlistPanel(
     
-    widths = c(2, 10), #It was way too big so I am making it smaller
+    widths = c(2, 10),#It was way too big so I am making it smaller
+    
+    #Adding a new "About page"
+    
+    tabPanel(
+      "Home",
+      
+      h2("Details Regarding the DIG Trial"),
+      
+      p("The DIG (Digitalis Investigation Group) Trial was a randomized, double-blind, 
+        multicenter trial with more than 300 centers in the United States and Canada 
+        participating. The purpose of the trial was to examine the safety and efficacy of 
+        Digoxin in treating patients with congestive heart failure in sinus rhythm.
+        Digitalis was introduced clinically more than 200 years ago and has since become a 
+        commonly prescribed medication for the treatment of heart failure; however, there was 
+        considerable uncertainty surrounding its safety and efficacy.")
+    ),
+    
+    h3("The Purpose of this ShinyApp"),
+    
+    p("Is to the user to explore the data in relation to the DIG Trial"),
     
     tabPanel("Summary Page",
              
