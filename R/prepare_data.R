@@ -1,7 +1,6 @@
-prepare data:
-  #Prepare the data, check codes and label variables
+#Prepare the data, check codes and label variables
   
-  library(tidyverse)
+library(tidyverse)
 
 #import Data
 dig_raw <- read_csv("data/DIG.csv", show_col_types =FALSE)

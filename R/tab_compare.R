@@ -1,4 +1,3 @@
-
 # Tab2 compare variables, calculations are in function.R
 
 #numeric variables offered in panel 2 and 3 (KLevel is not included)
