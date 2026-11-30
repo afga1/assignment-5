@@ -64,12 +64,11 @@ ui <- fluidPage(
         Digoxin in treating patients with congestive heart failure in sinus rhythm.
         Digitalis was introduced clinically more than 200 years ago and has since become a 
         commonly prescribed medication for the treatment of heart failure; however, there was 
-        considerable uncertainty surrounding its safety and efficacy.")
-    ),
+        considerable uncertainty surrounding its safety and efficacy."),
     
     h3("The Purpose of this ShinyApp"),
     
-    p("Is to the user to explore the data in relation to the DIG Trial"),
+    p("Is to the user to explore the data in relation to the DIG Trial")),
     
     tabPanel("Summary Page",
              
