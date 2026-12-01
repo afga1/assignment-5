@@ -14,7 +14,7 @@ tab_survival_ui <- function(){
     h3("Cumulative mortality risk by month"),
     
     fluidRow(
-      column(width = 4,
+      column(width = 3,
              wellPanel(
                selectInput( "surv_group1", "Group by:", choices = survival_choices, selected = "TRTMT"),
                #optional 2 variable, groups are combined
@@ -27,8 +27,8 @@ tab_survival_ui <- function(){
                  "30 days per meotn, Estimates near the end rely on",
                  "very few patients: check n-risk, CVD is a hopitalization",
                  "that occurs during follow-up, so interpret it descriptively"
-               )),
-             column(width = 8, plotlyOutput("survival_plot"))
+               ))),
+             column(width = 9, plotlyOutput("survival_plot"))
       ),
       
       fluidRow(
@@ -37,7 +37,6 @@ tab_survival_ui <- function(){
                 dataTableOutput("survival_table"))
       )
     )
-  )
 }
 
 

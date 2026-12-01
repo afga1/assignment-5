@@ -22,34 +22,32 @@ theme <- bs_theme(
 
 #User interface--------------
 
-ui<- fluidPage(
+ui<- navbarPage(
   
-  #using the theme I initialized above 
+  title = "The Dig Trial",
+  
   theme = theme,
   
-  titlePanel("The Dig Trial"),
+  #Changing it to have a navigation bar on the top, with a dropdown menu, from Hadley Wickhams book chapter 6.3
   
-  #Here, I am creating a sidebar to navigate between the two panels
-  navlistPanel(
-    
-    widths = c(2, 10),#It was way too big so I am making it smaller
-    
-    #tab 1: variables , tab_variables
-    "1. Variables",
+  navbarMenu(
+    "Variables",
     tab_home_ui(),
     tab_summary_ui(),
-    tab_preview_ui(),
+    tab_preview_ui()
+  ),
     
     #tab 2: compare variables, tab_variables
-    "2. Compare Variables",
+   navbarMenu(
+  "Compare Variables",
     tab_compare_categorical_ui(),
     tab_compare_numeric2d_ui(),
-    tab_compare_numeric3d_ui(),
+    tab_compare_numeric3d_ui()
+),
     
     #tab 3: survival, tab_survival
-    "3. Survival",
+
     tab_survival_ui()
-  )
 )
 
 
