@@ -22,6 +22,7 @@ for(v in c("TRTMT", "DEATH", non_coded_binary)){
 check_codes(dig_raw, "SEX", c(1,2))
 check_codes(dig_raw, "RACE", c(1,2))
 
+#Label variables
 #binary variables from codebook
 dig.df <- dig_raw %>%
   mutate(
@@ -37,41 +38,15 @@ for (v in non_coded_binary){
   dig.df[[v]] <- label_binary(dig_raw[[v]],0, "No", "Yes")
 }
 
-#Categorical variables used tabs 2 and 3
-binary_vars <- c("TRTMT","SEX", "RACE", "DEATH", "CVD", "WHF", "HOSP", "HYPERTEN",
+#I am converting the categorical variables into factors 
+dig.df[categorical_variables] <- lapply(dig.df[categorical_variables], as.factor)
+
+#Categorical variables used on tab 2 and 3
+binary_vars <- c("TRTMT","SEX", "RACE","DEATH", "CVD", "WHF", "HOPS", "HYPERTEN",
                  "DIABETES", "PREVMI", "ANGINA")
 
-#variable groups
-id_vars <- "ID"
+#List used in tab 1
+categorical_variables <- c(coded_binary, non_coded_binary, categorical_vars)
 
-#variables with more than two levels and numeric codes
-categorical_vars <- c(
-  "EJFMETH","FUNCTCLS","CHFETIOL","REASON","RALES","ELEVJVP","PEDEMA",
-  "RESTDYS","EXERTDYS","ACTLIMIT","S3","PULCONG"
-)
-
-count_vars <- c("NSYM","NHOSP")
-
-#variables that are continuous
-continuous_vars <- c(
-  "AGE","EJF_PER","CHESTX","BMI","KLEVEL","CREAT","DIGDOSER","CHFDUR","HEARTRTE",
-  "DIABP","SYSBP","DIGDOSE"
-)
-
-#time variables
-time_vars <- c(
-  "CVDDAYS","WHFDAYS","DIGDAYS","MIDAYS","UANGDAYS","STRKDAYS","SVADAYS","VENADAYS",
-  "CREVDAYS","OCVDDAYS","RINFDAYS","OTHDAYS","HOSPDAYS","DEATHDAY","DWHFDAYS"
-)
-
-#check every column belongs to one group
-all_vars <- c(id_vars,coded_binary, non_coded_binary, categorical_vars, count_vars, continuous_vars, time_vars)
-
-if (length(all_vars) != length(unique(all_vars))){
-  stop("A variable appears in more than one group")
-}
-
-if(length(all_vars) != length(names(dig_raw)) ||
-   length(intersect(all_vars, names(dig_raw))) != length(all_vars)){
-  stop("the variable groups do not match the columns of DIG.csv")
-}
+continuous_variables <- dig.df %>%
+  select(all_of(c(continuous_vars, count_vars, time_vars)))
