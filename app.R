@@ -24,9 +24,6 @@ theme <- bs_theme(
 
 ui<- fluidPage(
   
-  
-  theme = theme,
-  
   #using the theme I initialized above 
   theme = theme,
   
