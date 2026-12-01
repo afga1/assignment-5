@@ -10,33 +10,41 @@ survival_choices <- c("None", "TRTMT", "CVD", "SEX", "RACE", "HYPERTEN",
 tab_survival_ui <- function(){
   
   tabPanel(
-    "3. Survival",
-    fluidRow(
-      box(width = 4, title = "Cumulative mortality risk", status = "primary", solidHeader = TRUE, 
-          selectInput( "surv_group1", "Group by:", choices = survival_choices, selected = "TRTMT"),
-          selectInput( "surv_group2", "Then by *Optional*:", choices = survival_choices, selected = "None"),
-          sliderInput( "surv_months", "Months shown:", min = 0, max = 59, value =c(0,48), step = 1),
-          paste(
-            "Risk = 1- survival probability up to each month",
-            "30 days per meotn, Estimates near the end rely on",
-            "very few patients: check n-risk, CVD is a hopitalization",
-            "that occurs during follow-up, so interpret it descriptively"
-          )),
-      box( width = 8, title = "Cumulative moratality risk by month", status = "warning", solidHeader = TRUE,
-           plotlyOutput("survival_plot"))
-    ),
+    "Survival",
+    h3("Cumulative mortality risk by month"),
     
     fluidRow(
-      box( width = 12, title = "Monthly estimates", status = "warning", solidHeader = TRUE,
-           dataTableOutput("survival_table"))
+      column(width = 4,
+             wellPanel(
+               selectInput( "surv_group1", "Group by:", choices = survival_choices, selected = "TRTMT"),
+               #optional 2 variable, groups are combined
+               selectInput( "surv_group2", "Then by *Optional*:", choices = survival_choices, selected = "None"),
+               # Rang of month shown in the plot and table
+               sliderInput( "surv_months", "Months shown:", min = 0, max = 59, value =c(0,48), step = 1),
+               
+               helpText(
+                 "Risk = 1- survival probability up to each month",
+                 "30 days per meotn, Estimates near the end rely on",
+                 "very few patients: check n-risk, CVD is a hopitalization",
+                 "that occurs during follow-up, so interpret it descriptively"
+               )),
+             column(width = 8, plotlyOutput("survival_plot"))
+      ),
+      
+      fluidRow(
+        column( width = 12,
+                h4("Monthly estimates"),
+                dataTableOutput("survival_table"))
+      )
     )
   )
 }
 
+
 # server
 tab_survival_server <- function(input,output){
   
-  #table for selected groups
+  #table for selected groups, stops if choices are invalid
   survival_df <- reactive({
     validate(
       need(!(input$surv_group1 == "None" && input$surv_group2 != "None"),
@@ -53,6 +61,7 @@ tab_survival_server <- function(input,output){
       filter(Month >= input$surv_months[1] & Month <= input$surv_months[2])
   })
   
+  #line plot cumulative mortality risk % by month and group
   output$survival_plot <- renderPlotly({
     p <- ggplot(survival_shown(),
                 aes( x = Month, y = mortality_risk_percentage, colour = Group))+
@@ -69,6 +78,7 @@ tab_survival_server <- function(input,output){
     ggplotly(p)
   })
   
+  #Table with monthly numbers shown in the plot
   output$survival_table <- renderDataTable({
     survival_shown()
   })
