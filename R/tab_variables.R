@@ -1,6 +1,6 @@
 # tab variables
 
-tab_variables_ui <- function(){
+tab_home_ui <- function(){
   
   #Adding a new "About page"
     tabPanel(
@@ -16,7 +16,7 @@ tab_variables_ui <- function(){
         considerable uncertainty surrounding its safety and efficacy."),
     
     h3("The Purpose of this ShinyApp"),
-    p("Is to the user to explore the data in relation to the DIG Trial"),
+    p("Is to the user to explore the data in relation to the DIG Trial")
     )
 }
 
@@ -153,7 +153,7 @@ tab_variables_server <- function(input,output){
         dig.df, aes(x = .data[[input$variable]])) +
         geom_bar(
           fill = "darkred",
-          colur = "white"
+          colour = "white"
         ) +
         labs(
           title = paste("Frequency of", input$variable),
