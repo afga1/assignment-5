@@ -1,0 +1,198 @@
+# Tab2 compare variables, calculations are in function.R
+
+#numeric variables offered in panel 2 and 3 (KLevel is not included)
+numeric_choices <- c("AGE", "BMI", "CREAT", "HEARTRTE", "DIABP", "SYSBP", 
+                     "EJF_PER", "CHFDUR", "CHESTX")
+
+#Interface
+#2A, categorical variables, create the compare ui to call on the app.r
+tab_compare_categorical_ui <- function(){
+  
+  #Compare variables, up to 3, the 3rd one is only panels
+  tabPanel(
+    "Categorical",
+    h3("Compare categorical variables"),
+    
+    fluidRow(
+      box(width = 4,
+          wellPanel(
+            selectInput("cmp_var1", "Variable 1 (x axis):", choices = binary_vars, selected = "SEX"),
+            selectInput ("cmp_var2", "Variable 2 (colour):", choices = binary_vars, selected = "DEATH"),
+            # "None" gives a single panel with all patients
+            selectInput ("cmp_var3", "Variable 3 (panels, optional):", choices = c("None", binary_vars), selected = "TRTMT"),
+            helpText("Percentages are calculated within each category of Variable 1.")
+            ),
+          column( width = 8, plotlyOutput("compare_plot"))
+      ),
+      
+      fluidRow(
+        column(width = 8, plotlyOutput("compare_table"))
+        ),
+      
+      fluidRow(
+        column(width = 12, h4("Table"), dataTableOutput("compare_table"))
+        )
+    )
+  )
+}
+
+#2b, two numeric variables - 2d scatter plot
+tab_compare_numeric2d_ui <- function(){
+  
+  tabPanel(
+    "Numeric (2D)",
+    h3("Compare two numeric variables"),
+    
+    fluidRow(
+      column(width = 4,
+             wellPanel(
+               selectInput("sc_x", "x axis:", choices = numeric_choices, selected = "SYSBP"),
+               selectInput("sc_y", "y axis:", choices = numeric_choices, selected = "DIABP"),
+               selectInput("sc_color", "Colour by:", choices = binary_vars, selected = "TRTMT"),
+               selectInput("sc_panel", "Panels (optional):", choices = c("None", binary_vars), selected = "HYPERTEN"),
+               checkboxInput("sc_lines", "Show Fitted Lines", value = TRUE)
+             )
+      ),
+      column(width = 8, plotlyOutput("scatter_plot"))
+    )
+  )
+}
+
+#2c, three numeric variables - 3d scatter plot
+tab_compare_numeric3d_ui <- function(){
+  
+  tabPanel(
+    "Numeric (3D)",
+    h3("Compare three numeric variables"),
+    
+    fluidRow(
+      column(width = 4,
+             wellPanel(
+               selectInput( "x3d", "x axis:", choices = numeric_choices, selected = "AGE"),
+               selectInput("y3d", "Y axis:", choices = numeric_choices, selected = "BMI"),
+               selectInput("z3d", "z axis:", choices = numeric_choices, selected = "SYSBP"),
+               selectInput("color3d", "Colour by:", choices = binary_vars, selected = "TRTMT"),
+               helpText("Drag to rotate, use 3d tool only for numeric variables")
+             )
+      ),
+      column(width = 8, plotlyOutput("scatter3d_plot", height = "500px"))
+    )
+  )
+}         
+
+
+#Server
+tab_compare_server <- function(input,output){
+  
+  # 2A: categorical comparison
+  comparison_df <- reactive({
+    validate(
+      need(input$cmp_var1 != input$cmp_var2,
+           "Choose two different variables"),
+      need( input$cmp_var3 == "None" || (input$cmp_var3 != input$cmp_var1 && input$cmp_var3 != input$cmp_var2),
+            "Variable 3 must be different from variable 1 and 2"
+            )
+      )
+    comparison_table(dig.df, input$cmp_var1, input$cmp_var2, input$cmp_var3)
+    })
+  
+  #bar chart variable 2 within each category of variable 1, one panel per variable 3
+  output$compare_plot <- renderPlotly({
+    p <- ggplot(comparison_df(), aes(x = v1, y = percent, fill = v2))+
+      geom_bar(stat = "identity", position = "dodge", alpha = 0.6, colour = "grey")+
+      facet_wrap(~ v3) +
+      scale_fill_viridis_d()+
+      labs(
+        title = paste (input$cmp_var2, "by", input$cmp_var1),
+        x = input$cmp_var1,
+        y = "patients (%)",
+        fill = input$cmp_var2,
+        caption = paste("Soruce: Dig.csv. Perecentages are calculates within",
+                        "each category of", input$cmp_var1)
+      )
+    ggplotly(p)
+  })
+  
+  #Same data as chart, readable column names
+  output$compare_table <- renderDataTable({
+    table_df <- as.data.frame(comparison_df())
+    names(table_df) <- c(
+      ifelse(input$cmp_var3 == "None", "Panel", input$cmp_var3),
+      input$cmp_var1, input$cmp_var2,"n", "percent_within_variable_1"
+    )
+    table_df
+  })
+  
+  #2B: Two numeric variables
+  scatter_df <- reactive ({
+    validate(need(input$sc_x != input$sc_y, "Choose two different numeric variables"))
+    
+    d <- data.frame(
+      x = dig.df[[input$sc_x]],
+      y = dig.df[[input$sc_y]],
+      group = as.character(dig.df[[input$sc_color]]),
+      panel = "All Patients"
+    )
+    
+    #optional panel
+    if (input$sc_panel != "None"){
+      d$panel <- as.character(dig.df[[input$sc_panel]])
+    }
+    
+    d$group <- ifelse(is.na(d$group), "Missing", d$group)
+    d$panel <- ifelse(is.na(d$panel), "Missing", d$panel)
+   
+    #panel with missing x or y can't be plotted 
+    d %>% filter(!is.na(x) & !is.na(y))
+  })
+  
+  #scatter plot with optional fitted lines
+  output$scatter_plot <- renderPlotly({
+    p <- ggplot( scatter_df(), aes(x = x, y = y, colour= group))+
+      geom_point(alpha = 0.4, size = 1)+
+      facet_wrap(~ panel)+
+      scale_colour_viridis_d()+
+      labs(
+        title = paste(input$sc_y, "vs", input$sc_x),
+        x = input$sc_x,
+        y = input$sc_y,
+        colour = input$sc_color,
+        caption = "Source: DIG.csv. Patients with missing values are omitted"
+      )
+    
+    if (input$sc_lines){
+      p <- p + geom_smooth(method = "lm", formula = y~x, se=FALSE)
+    }
+    
+    ggplotly(p)
+  })
+  
+  #2c three numeric variables 3D
+  output$scatter3d_plott <- renderPlotly({
+    validate(need(input$x3d != input$y3d &&
+                    input$x3d != input$z3d &&
+                    input$y3d != input$z3d,
+                  "Choose three different numeric variables."))
+    
+    d <- data_frame(
+      x = dig.df[[input$x3d]],
+      y = dig.df[[input$y3d]],
+      z = dig.df[[input$z3d]],
+      group = as.character(dig.df[[input$color3d]])
+    )
+    d$group <- ifelse(is.na(d$group), "Missing", d$group)
+    d <- d %>% filter(!is.na(x) & !is.na(y) & !is.na(z))
+    
+    #rotable 3D scatter plot
+    plot_ly(d, x= ~x, y= ~y, z= ~z, color = ~group,
+            colors = "Set2", type = "scatter3d", mode = "markers",
+            marker = list(size = 3, opacity = 0.6)) %>%
+      layout (scene = list(
+        xaxis= list(title = input$x3d),
+        yaxis= list(title = input$y3d),
+        zaxis= list(title = input$z3d)
+      )
+      )
+  })
+  
+}

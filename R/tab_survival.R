@@ -1,0 +1,85 @@
+#Tab 3 cumulative mortality risk by month - survival analysis
+#when filters added, replace the dig.df
+
+#variables offered for grouping
+survival_choices <- c("None", "TRTMT", "CVD", "SEX", "RACE", "HYPERTEN",
+                      "DIABETES", "PREVMI", "ANGINA")
+
+
+#Interface
+tab_survival_ui <- function(){
+  
+  tabPanel(
+    "Survival",
+    h3("Cumulative mortality risk by month"),
+    
+    fluidRow(
+      column(width = 4,
+             wellPanel(
+               selectInput( "surv_group1", "Group by:", choices = survival_choices, selected = "TRTMT"),
+               #optional 2 variable, groups are combined
+               selectInput( "surv_group2", "Then by *Optional*:", choices = survival_choices, selected = "None"),
+               # Rang of month shown in the plot and table
+               sliderInput( "surv_months", "Months shown:", min = 0, max = 59, value =c(0,48), step = 1),
+               
+               helpText(
+                 "Risk = 1- survival probability up to each month",
+                 "30 days per meotn, Estimates near the end rely on",
+                 "very few patients: check n-risk, CVD is a hopitalization",
+                 "that occurs during follow-up, so interpret it descriptively"
+               )),
+             column(width = 8, plotlyOutput("survival_plot"))
+      ),
+      
+      fluidRow(
+        column( width = 12,
+                h4("Monthly estimates"),
+                dataTableOutput("survival_table"))
+      )
+    )
+  )
+}
+
+
+# server
+tab_survival_server <- function(input,output){
+  
+  #table for selected groups, stops if choices are invalid
+  survival_df <- reactive({
+    validate(
+      need(!(input$surv_group1 == "None" && input$surv_group2 != "None"),
+           "Choose the first grouping variable before the second."),
+      need(input$surv_group2 == "None" || input$surv_group1 != input$surv_group2, "Choose two different grouping variables")
+    )
+    survival_risk_table(dig.df, input$surv_group1, input$surv_group2)
+  })
+  
+  
+  #month slider selector
+  survival_shown <- reactive ({
+    survival_df() %>% 
+      filter(Month >= input$surv_months[1] & Month <= input$surv_months[2])
+  })
+  
+  #line plot cumulative mortality risk % by month and group
+  output$survival_plot <- renderPlotly({
+    p <- ggplot(survival_shown(),
+                aes( x = Month, y = mortality_risk_percentage, colour = Group))+
+      geom_line(linewidth = 1)+
+      scale_colour_viridis_d()+
+      labs(
+        title= "Cumulative mortality risk by month",
+        x = "Month",
+        y = "Cumulative mortality risk (%)",
+        colour = "Group",
+        caption = paste("Source: DIG.csv. Risk = 1 - survival probability","each month is 30 days")
+      )
+    
+    ggplotly(p)
+  })
+  
+  #Table with monthly numbers shown in the plot
+  output$survival_table <- renderDataTable({
+    survival_shown()
+  })
+}

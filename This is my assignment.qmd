@@ -227,3 +227,17 @@ colnames(continuous_variables)
 
 #Let me know what you think - has this file been saved - this is for GITHUB
 ```
+
+## Shiny Dashboard
+
+```{r}
+library(shiny)
+library(shinydashboard)
+
+dashboard(
+  tabItems(
+    #First tab content
+    tabItem(tabName = "dashboard", fluidRow(box(plotOutput("plot1", height = 250))))
+  )
+)
+```
