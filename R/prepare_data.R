@@ -94,3 +94,5 @@ continuous_variables <- dig.df %>%
 
 #tab 2 and 3
 binary_vars <- c("TRTMT","SEX","RACE","DEATH", "CVD", "WHF", "HOSP", "HYPERTEN","DIABETES", "PREVMI", "ANGINA")
+
+#Does this let me commit?

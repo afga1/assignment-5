@@ -22,7 +22,7 @@ tab_home_ui <- function(){
 
 tab_summary_ui <- function(){
   
-  tabPanel("Summary Page",
+  tabPanel("Summary Statistics (of each Variable)",
 
     fluidRow(
       # Displaying the Distribution between the chosen variables
@@ -40,7 +40,7 @@ tab_summary_ui <- function(){
              
              selectInput(
                "variable",
-               "Select a variable:",
+               "Select a Variable:",
                choices = names(dig.df),
                selected = "AGE"),
              
@@ -97,7 +97,7 @@ tab_preview_ui <- function(){
       max = nrow(dig.df),
       value = c(1,10),
       step = 1,
-      width = "100px"
+      width = "1000px"
     ),
     
     #Output t display the variables
@@ -119,7 +119,7 @@ tab_variables_server <- function(input,output){
         #using ggplot2 for this design
         ggplot(dig.df, aes(x = .data[[input$variable]])) + geom_histogram(
           bins = input$slider,
-          fill = "darkred",
+          fill = "orange",
           colour = "white",
           na.rm = T
         ) +
@@ -134,7 +134,7 @@ tab_variables_server <- function(input,output){
         #Again, I am using ggplot for this.
         ggplot(dig.df, aes(x = "", y = .data[[input$variable]])) +
           geom_boxplot(
-            fill = "darkred",
+            fill = "orange",
             alpha = 0.4,
             width = 0.4,
             na.rm = T
@@ -152,12 +152,12 @@ tab_variables_server <- function(input,output){
       ggplot(
         dig.df, aes(x = .data[[input$variable]])) +
         geom_bar(
-          fill = "darkred",
+          fill = "orange",
           colour = "white"
         ) +
         labs(
           title = paste("Frequency of", input$variable),
-          x = input$variable,
+          x = input$Variable,
           y = "Count"
         ) + theme_light()
       

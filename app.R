@@ -17,14 +17,14 @@ library(haven)
 #Found the unique colour and font using bs_theme_preview() in Hadleys Wickhams book
 
 theme <- bs_theme(
-  bg = "white", fg = "black", primary = "#E7AB2A", base_font = "Lato")
+  bg = "white", fg = "black", primary = "#E7AB2A", base_font = font_google("Lato"))
 
 
 #User interface--------------
 
 ui<- navbarPage(
   
-  title = "The Dig Trial",
+  title = "The DIG (Digitalis Investigation Group) Trial",
   
   theme = theme,
   
@@ -59,3 +59,4 @@ server <- function(input, output){
 }
 
 shinyApp(ui, server)
+

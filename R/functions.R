@@ -17,6 +17,8 @@ check_codes <- function(data, variable_name, allowed_codes){
   }
 }
 
+
+
 #Convert a binary code into a labelled factor, works with 0-1 and 1-2
 # first_code receives first_laber, any other code second_label
 

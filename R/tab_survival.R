@@ -11,7 +11,7 @@ tab_survival_ui <- function(){
   
   tabPanel(
     "Survival",
-    h3("Cumulative mortality risk by month"),
+    h3("Cumulative Mortality Risk (By Month)"),
     
     fluidRow(
       column(width = 3,
@@ -24,7 +24,7 @@ tab_survival_ui <- function(){
                
                helpText(
                  "Risk = 1- survival probability up to each month",
-                 "30 days per meotn, Estimates near the end rely on",
+                 "30 days per month, Estimates near the end rely on",
                  "very few patients: check n-risk, CVD is a hopitalization",
                  "that occurs during follow-up, so interpret it descriptively"
                ))),
@@ -33,7 +33,7 @@ tab_survival_ui <- function(){
       
       fluidRow(
         column( width = 12,
-                h4("Monthly estimates"),
+                h4("Monthly Estimates"),
                 dataTableOutput("survival_table"))
       )
     )
@@ -67,11 +67,11 @@ tab_survival_server <- function(input,output){
       geom_line(linewidth = 1)+
       scale_colour_viridis_d()+
       labs(
-        title= "Cumulative mortality risk by month",
+        title= "Cumulative Mortality Risk (By Month)",
         x = "Month",
-        y = "Cumulative mortality risk (%)",
+        y = "Cumulative Mortality Risk (%)",
         colour = "Group",
-        caption = paste("Source: DIG.csv. Risk = 1 - survival probability","each month is 30 days")
+        caption = paste("Source: DIG.csv. Risk = 1 - Survival Probability","A Month Equates To 30 days")
       )
     
     ggplotly(p)
