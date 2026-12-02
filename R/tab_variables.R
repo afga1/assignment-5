@@ -157,7 +157,7 @@ tab_variables_server <- function(input,output){
         ) +
         labs(
           title = paste("Frequency of", input$variable),
-          x = input$Variable,
+          x = input$variable,
           y = "Count"
         ) + theme_light()
       
