@@ -25,7 +25,10 @@ tab_home_ui <- function(){
     p("Paragraph..."),
     
     h4("The Purpose of this ShinyApp"),
-    p("Is to allow the user to explore the data in relation to the DIG Trial, and discover any new findings!")
+    p("Is to allow the user to explore the data in relation to the DIG Trial, and discover any new findings!"),
+    
+    h5("Description of each Variable"),
+    dataTableOutput("codebook")
     )
 }
 
@@ -116,6 +119,10 @@ tab_preview_ui <- function(){
 
 #This is for the server - I below are multiple if and else functions, based on whether or not conditions were met for certain variables
 tab_variables_server <- function(input,output){
+  
+  output$codebook <- renderDataTable(
+    dig_code, options = list(pageLength = 10)
+  )
   
   #Found this in Hadley Wickhams book in Chapter 10 to have a Dynamic UI, depending on the type of variable chosen
   observeEvent(input$variable, {
