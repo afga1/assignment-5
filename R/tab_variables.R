@@ -4,7 +4,7 @@ tab_home_ui <- function(){
   
   #Adding a new "About page"
     tabPanel(
-    "Home",
+    "About Page",
     
     h2("Details Regarding the DIG Trial"),
     p("The DIG (Digitalis Investigation Group) Trial was a randomized, double-blind, 
@@ -21,8 +21,8 @@ tab_home_ui <- function(){
       Outcomes assessed in the trial included: cardiovascular mortality, hospitalization or death from worsening ehart failure,
       hospitalization due to other cardiovascular causes and hospitalization due to non-cardiovasular disease"),
     
-    h4("Details of each Tab...").
-    p("Paragraph...")
+    h4("Details of each Tab..."),
+    p("Paragraph..."),
     
     h4("The Purpose of this ShinyApp"),
     p("Is to allow the user to explore the data in relation to the DIG Trial, and discover any new findings!")
