@@ -24,6 +24,7 @@ theme <- bs_theme(
 
 ui<- navbarPage(
   
+  input_dark_mode(id = "mode"),
   title = "The DIG (Digitalis Investigation Group) Trial",
   
   theme = theme,
