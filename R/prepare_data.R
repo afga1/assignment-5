@@ -5,6 +5,10 @@ library(tidyverse)
 #import Data
 dig_raw <- read_csv("data/DIG.csv", show_col_types =FALSE)
 
+#import Data code with help of ilovepdf that converted the pdf into a CSV file
+
+dig_code <- read_csv("data/DIG_code_book.csv", show_col_types =FALSE)
+
 #variables groups
 id_vars <- "ID"
 
