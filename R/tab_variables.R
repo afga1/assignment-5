@@ -40,7 +40,7 @@ tab_summary_ui <- function(){
 
         h3("The Distribution of the Chosen Variable"),
         
-        plotOutput("plot1", height = 250)
+        plotlyOutput("plot1")
       ),
       
       #Creating a dropdown menu
@@ -57,7 +57,7 @@ tab_summary_ui <- function(){
              selectInput(
                "plotType",
                "Select Type of plot:",
-               choices = c("Histogram", "Boxplot") # I am only choosing two at the moment.
+               choices = c("Histogram", "Boxplot", "Barplot") # Added Barplot to this 
              ),
              
              #I don't know what width I the histograms to be, so I am letting the user decide.
@@ -116,11 +116,31 @@ tab_preview_ui <- function(){
 
 #This is for the server - I below are multiple if and else functions, based on whether or not conditions were met for certain variables
 tab_variables_server <- function(input,output){
+  
+  #Found this in Hadley Wickhams book in Chapter 10 to have a Dynamic UI, depending on the type of variable chosen
+  observeEvent(input$variable, {
+    
+    if(
+      input$variable %in% continuous_vars && is.numeric(dig.df[[input$variable]])) {
+      updateSelectInput(
+        inputId = "plotType",
+        choices = c("Histogram", "Boxplot"),
+        selected = "Histogram"
+      )
+      
+    } else {
+        updateSelectInput(
+          inputId = "plotType",
+          choices = "Barplot",
+          selected = "Barplot"
+        )
+      }
+  })
 
     #To create a plot based on the variable selected
-  output$plot1 <- renderPlot({
+  output$plot1 <- renderPlotly({
     # This is to check whether or not the variable is numerical
-    if(is.numeric(dig.df[[input$variable]])) {
+    if(input$variable %in% continuous_vars && is.numeric(dig.df[[input$variable]])) {
       
       # this it produce a histogram for this variable if selected
       
@@ -138,7 +158,7 @@ tab_variables_server <- function(input,output){
             y = "Frequency"
           ) +
           theme_light()
-      } else {
+      } else if (input$plotType == "Boxplot") {
         #If boxplot is selected, then I want to create a boxplot
         #Again, I am using ggplot for this.
         ggplot(dig.df, aes(x = "", y = .data[[input$variable]])) +
@@ -154,12 +174,13 @@ tab_variables_server <- function(input,output){
             y = input$variable
           ) +
           theme_light()
-      } #NOTE: This is a new statement categorical variables, the are still due to be labelled.
+      }
+      #NOTE: This is a new statement categorical variables, the are still due to be labelled.
     } else {
-      # This is just for a bar chart, I think it is best for categorical variables, ggplot is used again.
+      # This is just for a bar chart, converting these categories as distinct categories in the  ggplot.
       
       ggplot(
-        dig.df, aes(x = .data[[input$variable]])) +
+        dig.df, aes(x = factor(.data[[input$variable]]))) +
         geom_bar(
           fill = "orange",
           colour = "white"
@@ -171,8 +192,7 @@ tab_variables_server <- function(input,output){
         ) + theme_light()
       
     }
-    
-  }) 
+  })
   #Now I want t calculate the descriptive statistics for the summary table
   
   output$summary <- renderPrint({
