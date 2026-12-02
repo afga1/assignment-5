@@ -20,7 +20,7 @@ tab_survival_ui <- function(){
                #optional 2 variable, groups are combined
                selectInput( "surv_group2", "Then by *Optional*:", choices = survival_choices, selected = "None"),
                # Rang of month shown in the plot and table
-               sliderInput( "surv_months", "Months shown:", min = 0, max = 59, value =c(0,48), step = 1),
+               sliderInput( "surv_months", "Months shown:", min = 0, max = 59, value =c(0,60), step = 1),
                
                helpText(
                  "Risk = 1- survival probability up to each month",
