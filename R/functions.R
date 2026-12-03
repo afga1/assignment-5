@@ -64,6 +64,100 @@ comparison_table <- function(data, var1, var2, var3="None"){
     mutate(percent = round(n / sum(n) * 100, 2))
 }
 
+#return codebook description
+variable_description <- function(var_name){
+  if(var_name == "None"){
+    return("")
+  }
+  v <- which(dig_code$Variable == var_name)
+  if(length(v) == 0){
+    return("")
+  }
+  as.character(dig_code$Label[v[1]])
+}
+
+#tab Compare any variable
+
+#Data frame with x and y and group
+prepare_pair <- function(data, var_x, var_y, var_colour = "None"){
+  da <- data.frame( x = data[[var_x]], y = data[[var_y]], group = "All Patients")
+  
+  if (var_colour != "None"){
+    da$group <- as.character(data[[var_colour]])
+  }
+  
+  da$group <- ifelse(is.na(da$group), "Missing", da$group)
+  
+  for(col in c("x", "y")){
+    if(!is.numeric(da[[col]])){
+      da[[col]] <- as.character(da[[col]])
+      da[[col]] <- ifelse(is.na(da[[col]]), "Missing", da[[col]])
+    }
+  }
+  da[!is.na(da$x)& !is.na(da$y), ]
+}
+
+#define plot depending on type of variable
+plot_two_variables <- function(d, var_x, var_y, var_colour = "None", show_lines = False){
+  
+  x_num <- is.numeric(d$x)
+  y_num <- is.numeric(d$y)
+  
+  if(x_num & y_num){
+    #numeric - numeric: scatter plot
+    if(var_colour == "None"){
+      p <- ggplot(d, aes(x = x,y =y )) +
+        geom_point(alpha = 0.4, size = 1, colour = "darkred")
+      if(show_lines){
+        p <- p + geom_smooth(method = "lm", formula= y ~ x, se = FALSE, colour = "black")
+      }
+    } else {
+      p <- ggplot(d, aes(x = x, y = y, colour = group)) +
+        geom_point(alpha = 0.4, size = 1) +
+        scale_color_brewer(palette = "Set2")
+      if(show_lines){
+        p <- p + geom_smooth(method = "lm", formula= y ~ x , se = FALSE )
+      }
+    }
+    p <- p + labs(x = var_x, y = var_y, colour = var_colour)
+  } else if (x_num != y_num){
+      #category - numeric = boxplot of numeric variable for each category
+    if(x_num){
+      d$cat <- d$y
+      d$num <- d$x
+      cat_name <- var_y
+      num_name <- var_x
+    } else {
+      d$cat <- d$x
+      d$num <- d$y
+      cat_name <- var_x
+      num_name <- var_y
+    }
+    if (var_colour == "None"){
+      p <- ggplot(d, aes(x = cat, y = num)) +
+        geom_boxplot(fill = "darkred", alpha = 0.4)
+    } else {
+      p <- ggplot(d, aes(x = cat, y = num, fill = group)) +
+        geom_boxplot(alpha = 0.4)+
+        scale_fill_brewer(palette = "Set2")
+    }
+    p <- p + labs(x= cat_name, y = num_name, fill = var_colour)
+  }else {
+      #category - category
+    tab <- d%>%
+      group_by(x, y) %>%
+      summarise(n = n(), .groups = "drop") %>%
+      group_by(x) %>%
+      mutate(percent = round(n/sum(n) *100, 2))
+    p <- ggplot(tab, aes(x = x, y = percent, fill = y  )) +
+      geom_bar(stat = "identity", position = "dodge", alpha = 0.6, colour = "grey")+
+      scale_fill_brewer(palette = "Set2")+
+      labs(x = var_x, y= "patients %", fill = var_y)
+  }
+  p +labs(title = paste(var_y, "vs", var_x)) + theme_light()
+}
+
+
 
 #Tab 3 survival analysis, tab_survival.R
 
