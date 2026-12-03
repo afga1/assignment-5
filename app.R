@@ -44,8 +44,9 @@ ui<- navbarPage(
   "Compare Variables",
     tab_compare_categorical_ui(),
     tab_compare_numeric2d_ui(),
-    tab_compare_numeric3d_ui()
-),
+    tab_compare_numeric3d_ui(),
+    tab_compare_pair_ui()
+  ),
     
     #tab 3: survival, tab_survival
 
