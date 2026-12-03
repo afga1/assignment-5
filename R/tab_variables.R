@@ -21,13 +21,17 @@ tab_home_ui <- function(){
       Outcomes assessed in the trial included: cardiovascular mortality, hospitalization or death from worsening ehart failure,
       hospitalization due to other cardiovascular causes and hospitalization due to non-cardiovasular disease"),
     
-    h4("Details of each Tab..."),
-    p("Paragraph..."),
+    h4("Details of Each Tab"),
+    p("In this ShinyApp, there are three tabs: 'Home', 'Compare Variables', and finally, 'Survival'. 
+      The home tab allows the user to understand the distribution, description, and summary statistics of each variable, 
+      while also giving the user to preview the dataset if they wish to do so. The Compare Variables tab allows the user to compare each varaible
+      of the dataset, this ShinyApp has three options to compare two categorical variables, comapre two numerical variables, and finally
+      to compare three numeric variables. Finally, the Survival tab, allows the user to perform survival analysis on the dataset to discover more insights about the DIG Trial."),
     
     h4("The Purpose of this ShinyApp"),
     p("Is to allow the user to explore the data in relation to the DIG Trial, and discover any new findings!"),
     
-    h5("Description of each Variable"),
+    h5("The Description of each Variable"),
     dataTableOutput("codebook")
     )
 }
@@ -107,8 +111,8 @@ tab_preview_ui <- function(){
       "Select the Range of Observations:",
       min = 1,
       max = nrow(dig.df),
-      value = c(1,10),
-      step = 1,
+      value = c(1,100),
+      step = 100,
       width = "1000px"
     ),
     
