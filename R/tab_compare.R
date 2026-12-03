@@ -77,7 +77,39 @@ tab_compare_numeric3d_ui <- function(){
       column(width = 8, plotlyOutput("scatter3d_plot", height = "700px"))
     )
   )
-}         
+}
+
+#2d, any two variable
+# any variable on the axes but not ID
+pair_choices <- names(dig.df)[names(dig.df) != "ID"]
+
+tab_compare_pair_ui <- function(){
+  
+  tabPanel(
+    "Any two variables",
+    h3("Compare any two variables"),
+    
+    fluidRow(
+      column(width = 4,
+             wellPanel(
+               selectInput( "pair_x", "Variable 1 (x axis)", choices = pair_choices, selected = "AGE"),
+               textOutput("pair_x_info"),
+               br(),
+               selectInput("pair_y", "Variable 2 (y axis):", choices = pair_choices, selected = "TRTMT"),
+               textOutput("pair_y_info"),
+               br(),
+               #None give points the same colour
+               selectInput("pair_colour", "Colour by:", choices = c("None",categorical_variables), selected = "None"),
+               textOutput("pair_colour_info"),
+               br(),
+               checkboxInput("pair_lines","Show trend lines (numeric vs numeric)", value =FALSE)
+             )
+      ),
+      column(width = 8, plotlyOutput("pair_plot"))
+  )
+  )
+  
+}
 
 
 #Server
@@ -222,5 +254,24 @@ tab_compare_server <- function(input,output){
     ))
   })
   
+  #data for two variables
+  pair_data <- reactive({
+    validate(
+      need(input$pair_x != input$pair_y, "Choose two different variables"),
+      need(input$pair_colour == "None" || (input$pair_colour != input$pair_x && input$pair_colour != input$pair_y),
+           "The colour variable must be different from variables 1 and 2")
+    )
+    prepare_pair(dig.df, input$pair_x, input$pair_y, input$pair_colour)
+  })
+  
+  output$pair_plot <- renderPlotly({
+    p <-plot_two_variables(pair_data(), input$pair_x, input$pair_y, input$pair_colour, input$pair_lines)
+    ggplotly(p)
+  })
+  
+  #description of selected variables
+  output$pair_x_info <- renderText({variable_description(input$pair_x)})
+  output$pair_y_info <- renderText ({variable_description(input$pair_y)})
+  output$pair_colour_info <- renderText ({variable_description(input$pair_colour)})
 }
 
