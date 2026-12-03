@@ -79,6 +79,12 @@ tab_survival_server <- function(input,output){
   
   #Table with monthly numbers shown in the plot
   output$survival_table <- renderDataTable({
-    survival_shown()
+    survival_shown() %>%
+      rename(
+        "Patients at Risk" = n_risk,
+        "Number of Deaths" = n_events,
+        "Survival Probability" = survival_probability,
+        "Mortaility Risk (%)" = mortality_risk_percentage
+      )
   })
 }

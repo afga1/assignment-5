@@ -25,6 +25,7 @@ theme <- bs_theme(
 ui<- navbarPage(
   
   input_dark_mode(id = "mode"),
+   
   title = "The DIG (Digitalis Investigation Group) Trial",
   
   theme = theme,
@@ -32,7 +33,7 @@ ui<- navbarPage(
   #Changing it to have a navigation bar on the top, with a dropdown menu, from Hadley Wickhams book chapter 6.3
   
   navbarMenu(
-    "Variables",
+    "Home",
     tab_home_ui(),
     tab_summary_ui(),
     tab_preview_ui()

@@ -105,13 +105,14 @@ survival_risk_table <- function(data, group_variable, second_variable="None"){
     strata_labels <- rep(unique(survival_data$group), length(survival_summary$time))
   }
   
-  data.frame(
+ data.frame(
     Group = gsub("group=","", strata_labels),
     Month = survival_summary$time,
     n_risk = survival_summary$n.risk,
     n_events = survival_summary$n.event,
     survival_probability = round(survival_summary$surv, 4),
     mortality_risk_percentage = round((1-survival_summary$surv)*100, 2)
-  )
+  ) 
+ 
   
 } 

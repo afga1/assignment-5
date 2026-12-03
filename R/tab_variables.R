@@ -105,19 +105,9 @@ tab_preview_ui <- function(){
     
     h2("DIG Trial Dataset"),
     
-    #Found this from the mastering ShinyApp book. In Chapter 2.
-    sliderInput(
-      "observations",
-      "Select the Range of Observations:",
-      min = 1,
-      max = nrow(dig.df),
-      value = c(1,100),
-      step = 100,
-      width = "1000px"
-    ),
-    
-    #Output t display the variables
-    tableOutput("dataTable1")
+    #Found this from the mastering ShinyApp book. In Chapter 2.Using the DT, however, when investigating the DT
+    #Package, I found the scrollX argument which makes the Dataset preview more aesthetically pleasing.
+  dataTableOutput("dataTable1")
     )
 }
 
@@ -227,8 +217,8 @@ tab_variables_server <- function(input,output){
     cat("\nNA Values:", sum(is.na(variable)))
   }) #I am closing this render plot now.
   
-  output$dataTable1 <- renderTable({
-    dig.df[input$observations[1]:input$observations[2], ]
+  output$dataTable1 <- renderDataTable({
+    datatable(dig.df, options = list(pagelength = 10, scrollX = T), rownames = FALSE)
   })
   
 } #Server function is now closed.
