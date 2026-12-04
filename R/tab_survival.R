@@ -17,8 +17,12 @@ tab_survival_ui <- function(){
       column(width = 3,
              wellPanel(
                selectInput( "surv_group1", "Group by:", choices = survival_choices, selected = "TRTMT"),
+               textOutput("surv_group1_info"),
+               br(),
                #optional 2 variable, groups are combined
                selectInput( "surv_group2", "Then by *Optional*:", choices = survival_choices, selected = "None"),
+               textOutput("surv_group2_info"),
+               br(),
                # Rang of month shown in the plot and table
                sliderInput( "surv_months", "Months shown:", min = 0, max = 60, value =c(0,60), step = 1),
                
@@ -53,6 +57,8 @@ tab_survival_server <- function(input,output){
     survival_risk_table(dig.df, input$surv_group1, input$surv_group2)
   })
   
+  output$surv_group1_info <- renderText({variable_description(input$surv_group1)})
+  output$surv_group2_info <- renderText({variable_description(input$surv_group2)})
   
   #month slider selector
   survival_shown <- reactive ({
