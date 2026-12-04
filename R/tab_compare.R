@@ -13,8 +13,8 @@ pair_choices <- names(dig.df)[names(dig.df) != "ID"]
 tab_compare_pair_ui <- function(){
   
   tabPanel(
-    "Any two variables",
-    h3("Compare any two variables"),
+    "Relationship Between Two Variables",
+    h3("Compare Any Two Variables"),
     
     fluidRow(
       column(width = 4,
@@ -39,8 +39,8 @@ tab_compare_pair_ui <- function(){
 tab_compare_numeric3d_ui <- function(){
   
   tabPanel(
-    "Numeric (3D)",
-    h3("Compare three numeric variables"),
+    "Numeric (3D) Plot",
+    h3("Compare Three Numeric Variables"),
     
     fluidRow(
       column(width = 4,
@@ -58,7 +58,7 @@ tab_compare_numeric3d_ui <- function(){
                selectInput("color3d", "Colour by:", choices = c("None", binary_vars), selected = "None"),
                textOutput("color3d_info"),
                br(),
-               helpText("Drag to rotate, use 3d tool only for numeric variables")
+               helpText("Drag to rotate, this 3D tool can only be used for numeric variables.")
              )
       ),
       column(width = 8, plotlyOutput("scatter3d_plot", height = "700px"))
@@ -111,7 +111,7 @@ tab_compare_server <- function(input,output){
         selectInput("pair_panel", "split by/ colour by - optional", choices = c("None", binary_vars), selected = "None"),
         textOutput("pair_panel_info"),
         br(),
-        helpText("Percentage calculated for each category of variable 1")
+        helpText("Percentage calculated for each category of the first variable")
       )
     }
   })
