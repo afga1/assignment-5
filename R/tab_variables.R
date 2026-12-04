@@ -17,16 +17,16 @@ tab_home_ui <- function(){
     
     h2("Details Regarding the Dataset"),
     p("The DIG Dataset consists of baseline and outcome data from the main DIG trial, heart failure patients (which consists of 6800 patients in the dataset in total) meeting 
-      the eligibility criterion and whose ejection fraction was 45% or less were randomized to recieve either a placebo or digoxin.
-      Outcomes assessed in the trial included: cardiovascular mortality, hospitalization or death from worsening ehart failure,
-      hospitalization due to other cardiovascular causes and hospitalization due to non-cardiovasular disease"),
+      the eligibility criterion and whose ejection fraction was 45% or less were randomized to receive either a placebo or digoxin.
+      Outcomes assessed in the trial included: cardiovascular mortality, hospitalization or death from worsening heart failure,
+      hospitalization due to other cardiovascular causes and hospitalization due to non-cardiovascular disease"),
     
     h2("Details of Each Tab"),
     p("In this ShinyApp, there are three tabs:" ),
     
     h5("Home"),
     p("This tab allows the user to understand the distribution, description, and summary statistics 
-    of each variable, while alo giving the user the ability view the DIG dataset in its entirety if they wish to do so."),
+    of each variable, while also giving the user the ability view the DIG dataset in its entirety if they wish to do so."),
     
     h5("Analyse The Relationship Between Variables "),
     p("This tab allows the user to interactively explore the relationships and associations between variables within the DIG dataset. 
@@ -35,7 +35,7 @@ tab_home_ui <- function(){
     h5("Survival"),
     p("This tab allows the ShinyApp user to explore survival probabilities and morality risk among patients
       patients in the DIG dataset. Through interactive visualisations and summary tables, users can examine
-      how mortality risk chnage over time and compare survival outcomes across different patients groups,
+      how mortality risk change over time and compare survival outcomes across different patients groups,
       treatment allocations, and clinical characteristics. This allows a deeper understanding of patient outcomes and 
       other potential associations between selected variables and survival outcomes within the DIG dataset."),
    
