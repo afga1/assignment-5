@@ -20,7 +20,8 @@ theme <- bs_theme(
 
 ui<- navbarPage(
   
-  input_dark_mode(id = "mode"),
+  #specifying instructions for my nabar for dark mode to work.
+  navbar_options = navbar_options(theme = "auto"),
    
   title = "The DIG (Digitalis Investigation Group) Trial",
   
@@ -44,7 +45,11 @@ ui<- navbarPage(
     
     #tab 3: survival, tab_survival
 
-    tab_survival_ui()
+    tab_survival_ui(),
+  
+  #Making Dark mode work for the navigation bar, using bslib package and ShinyApp link
+  nav_spacer(),
+  nav_item(input_dark_mode(id = "mode"))
 )
 
 
