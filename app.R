@@ -49,7 +49,7 @@ ui<- navbarPage(
 
     tab_survival_ui(),
   
-  #Making Dark mode work for the navigation bar
+  #Making Dark mode work for the navigation bar, using bslib package and ShinyApp link
   nav_spacer(),
   nav_item(input_dark_mode(id = "mode"))
 )
