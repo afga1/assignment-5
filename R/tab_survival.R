@@ -27,10 +27,12 @@ tab_survival_ui <- function(){
                sliderInput( "surv_months", "Months shown:", min = 0, max = 60, value =c(0,60), step = 1),
                
                helpText(
-                 "Risk = 1- survival probability up to each month",
-                 "30 days per month, Estimates near the end rely on",
-                 "very few patients: check n-risk, CVD is a hopitalization",
-                 "that occurs during follow-up, so interpret it descriptively"
+                 "Risk = 1 - survival probability up to each month,",
+                 "each month equals 30 days, estimates towards the end rely on",
+                 "very few patients, therefore, interpret with caution:",
+                 "check 'Patient at Risk' column for further details", 
+                 "NOTE: the CVD variable represents hopitalization that occurs during follow-up,",
+                 "therefore please interpret dsecriptively rather than as evidence of causal relationship."
                ))),
              column(width = 9, plotlyOutput("survival_plot"))
       ),
