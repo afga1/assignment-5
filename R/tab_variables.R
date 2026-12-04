@@ -5,8 +5,8 @@ tab_home_ui <- function(){
   #Adding a new "About page"
     tabPanel(
     "About Page",
-    
-    h2("Details Regarding the DIG Trial"),
+
+    h2("Details Regarding the DIG Trial "),
     p("The DIG (Digitalis Investigation Group) Trial was a randomized, double-blind, 
         multicenter trial with more than 300 centers in the United States and Canada 
         participating. The purpose of the trial was to examine the safety and efficacy of 
@@ -30,13 +30,15 @@ tab_home_ui <- function(){
     
     h5("Compare Variables"),
     p("This tab allows the user to compare each variable of the dataset, this ShinyApp has three options to compare two categorical
-    two categorical variables, company two numerical variables, and finally to compare three numeric variables. Finally, the Survival tab, allows the user to perf"),
+    two categorical variables, company two numerical variables, and finally to compare three numeric variables. 
+      Finally, the Survival tab, allows the user to perf"),
     
     h5("Survival"),
     p("The Compare Variables tab allows the user to compare each varaible
       of the dataset, this ShinyApp has three options to compare two categorical variables, comapre two numerical variables, and finally
-      to compare three numeric variables. Finally, the Survival tab, allows the user to perform survival analysis on the dataset to discover more insights about the DIG Trial."),
-    
+      to compare three numeric variables. Finally, the Survival tab, allows the user to perform survival analysis on the dataset to discover 
+      more insights about the DIG Trial."),
+   
     h5("The Description of each Variable"),
     dataTableOutput("codebook")
     )
