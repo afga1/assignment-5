@@ -22,9 +22,18 @@ tab_home_ui <- function(){
       hospitalization due to other cardiovascular causes and hospitalization due to non-cardiovasular disease"),
     
     h2("Details of Each Tab"),
-    p("In this ShinyApp, there are three tabs: 'Home', 'Compare Variables', and finally, 'Survival'. 
-      The home tab allows the user to understand the distribution, description, and summary statistics of each variable, 
-      while also giving the user to preview the dataset if they wish to do so. The Compare Variables tab allows the user to compare each varaible
+    p("In this ShinyApp, there are three tabs:" ),
+    h5("Home"),
+    
+    p("This tab allows the user to understand the distribution, description, and summary statistics 
+    of each variable, while alo giving the user to preview the DIG dataset if they wish to do so."),
+    
+    h5("Compare Variables"),
+    p("This tab allows the user to compare each variable of the dataset, this ShinyApp has three options to compare two categorical
+    two categorical variables, company two numerical variables, and finally to compare three numeric variables. Finally, the Survival tab, allows the user to perf"),
+    
+    h5("Survival"),
+    p("The Compare Variables tab allows the user to compare each varaible
       of the dataset, this ShinyApp has three options to compare two categorical variables, comapre two numerical variables, and finally
       to compare three numeric variables. Finally, the Survival tab, allows the user to perform survival analysis on the dataset to discover more insights about the DIG Trial."),
     
@@ -35,14 +44,14 @@ tab_home_ui <- function(){
 
 tab_summary_ui <- function(){
   
-  tabPanel("Summary Statistics (of each Variable)",
+  tabPanel("Summary Statistics (of each variable)",
 
     fluidRow(
       # Displaying the Distribution between the chosen variables
       column(
         width = 8,
 
-        h3("The Distribution of the Chosen Variable"),
+        h3("The Distribution and Description of the Chosen Variable"),
         
         plotlyOutput("plot1")
       ),
