@@ -56,6 +56,8 @@ tab_summary_ui <- function(){
                "Select a Variable:",
                choices = names(dig.df)[names(dig.df) != "ID"],
                selected = "AGE"),
+             textOutput("variable_info"),
+             br(),
              
              # This is letting the user choose which type of plot, I have Histogram and Boxplot here
              selectInput(
@@ -114,6 +116,8 @@ tab_variables_server <- function(input,output){
   output$codebook <- renderDataTable(
     dig_code, options = list(pageLength = 10)
   )
+  
+  output$variable_info <- renderText({variable_description(input$variable)})
   
   #Found this in Hadley Wickhams book in Chapter 10 to have a Dynamic UI, depending on the type of variable chosen
   observeEvent(input$variable, {
@@ -215,7 +219,7 @@ tab_variables_server <- function(input,output){
   }) #I am closing this render plot now.
   
   output$dataTable1 <- renderDataTable({
-    datatable(dig.df, options = list(pageLength = 10, scrollX = T), rownames = FALSE)
+    datatable(dig.df, options = list(pageLength = 10, scrollX = T), rownames = False)
   })
   
 } #Server function is now closed.
