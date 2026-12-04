@@ -16,37 +16,37 @@ tab_home_ui <- function(){
         considerable uncertainty surrounding its safety and efficacy."),
     
     h2("Details Regarding the Dataset"),
-    p("The DIG Dataset consists of baseline and outcome data from the main DIG trial, heart failure patients (6800 patients in the dataset) meeting 
+    p("The DIG Dataset consists of baseline and outcome data from the main DIG trial, heart failure patients (which consists of 6800 patients in the dataset in total) meeting 
       the eligibility criterion and whose ejection fraction was 45% or less were randomized to recieve either a placebo or digoxin.
       Outcomes assessed in the trial included: cardiovascular mortality, hospitalization or death from worsening ehart failure,
       hospitalization due to other cardiovascular causes and hospitalization due to non-cardiovasular disease"),
     
     h2("Details of Each Tab"),
     p("In this ShinyApp, there are three tabs:" ),
+    
     h5("Home"),
-    
     p("This tab allows the user to understand the distribution, description, and summary statistics 
-    of each variable, while alo giving the user to preview the DIG dataset if they wish to do so."),
+    of each variable, while alo giving the user the ability view the DIG dataset in its entirety if they wish to do so."),
     
-    h5("Compare Variables"),
-    p("This tab allows the user to compare each variable of the dataset, this ShinyApp has three options to compare two categorical
-    two categorical variables, company two numerical variables, and finally to compare three numeric variables. 
-      Finally, the Survival tab, allows the user to perf"),
+    h5("Analyse The Relationship Between Variables "),
+    p("This tab allows the user to interactively explore the relationships and associations between variables within the DIG dataset. 
+    This tab provides both two dimensional and three dimensional interactive plots to allow the user to identify patterns, trends, and outliers in the dataset."),
     
     h5("Survival"),
-    p("The Compare Variables tab allows the user to compare each varaible
-      of the dataset, this ShinyApp has three options to compare two categorical variables, comapre two numerical variables, and finally
-      to compare three numeric variables. Finally, the Survival tab, allows the user to perform survival analysis on the dataset to discover 
-      more insights about the DIG Trial."),
+    p("This tab allows the ShinyApp user to explore survival probabilities and morality risk among patients
+      patients in the DIG dataset. Through interactive visualisations and summary tables, users can examine
+      how mortality risk chnage over time and compare survival outcomes across different patients groups,
+      treatment allocations, and clinical characteristics. This allows a deeper understanding of patient outcomes and 
+      other potential associations between selected variables and survival outcomes within the DIG dataset."),
    
-    h5("The Description of each Variable"),
+    h5("The Description of each Variable in the Dataset"),
     dataTableOutput("codebook")
     )
 }
 
 tab_summary_ui <- function(){
   
-  tabPanel("Summary Statistics (of each variable)",
+  tabPanel("Summary Statistics (Of Chosen Variable)",
 
     fluidRow(
       # Displaying the Distribution between the chosen variables
