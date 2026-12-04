@@ -230,7 +230,7 @@ tab_variables_server <- function(input,output){
   }) #I am closing this render plot now.
   
   output$dataTable1 <- renderDataTable({
-    datatable(dig.df, options = list(pageLength = 10, scrollX = T), rownames = False)
+    datatable(dig.df, options = list(pageLength = 10, scrollX = T), rownames = FALSE)
   })
   
 } #Server function is now closed.
