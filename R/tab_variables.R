@@ -54,7 +54,7 @@ tab_summary_ui <- function(){
              selectInput(
                "variable",
                "Select a Variable:",
-               choices = names(dig.df),
+               choices = names(dig.df)[names(dig.df) != "ID"],
                selected = "AGE"),
              
              # This is letting the user choose which type of plot, I have Histogram and Boxplot here
@@ -215,7 +215,7 @@ tab_variables_server <- function(input,output){
   }) #I am closing this render plot now.
   
   output$dataTable1 <- renderDataTable({
-    datatable(dig.df, options = list(pagelength = 10, scrollX = T), rownames = FALSE)
+    datatable(dig.df, options = list(pageLength = 10, scrollX = T), rownames = FALSE)
   })
   
 } #Server function is now closed.
