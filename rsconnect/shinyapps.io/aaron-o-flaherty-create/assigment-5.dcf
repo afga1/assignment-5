@@ -1,0 +1,13 @@
+name: assigment-5
+title: assigment-5
+username: aaron-o-flaherty-create
+account: aaron-o-flaherty-create
+server: shinyapps.io
+hostUrl: https://api.shinyapps.io/v1
+appId: 18589953
+bundleId: 12905605
+url: https://aaron-o-flaherty-create.shinyapps.io/assigment-5/
+version: 1
+asMultiple: FALSE
+asStatic: FALSE
+ignoredFiles: Obsolete/DIG.csv|Obsolete/ShinyApp_on_R_script.R|Obsolete/This is my assignment.qmd
