@@ -1,9 +1,6 @@
 # Helper functions for the app
 #each function takes information so it can be reused if need it
 
-library(tidyverse)
-library(survival)
-
 #data preparation - used on prepare_data.R
 #Check that a binary function only contains expected codes, if not it will stop, missing values are ignored
 check_codes <- function(data, variable_name, allowed_codes){
