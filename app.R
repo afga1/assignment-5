@@ -1,14 +1,13 @@
+library(tidyverse)
+library(readr)
 library(shiny)
 library(shinydashboard)
-library(tidyverse)
 library(plotly)
-library(readr)
 library(ggplot2)
 library(DT)
 library(bslib)
-library(tidyverse)
 library(survival)
-library(tidyverse)
+
 
 # Now I am changing the appearance of the shinyapp, using Hadley Wickhams book mastering ShinyApp.
 #Found the unique colour and font using bs_theme_preview() in Hadleys Wickhams book
