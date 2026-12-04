@@ -38,7 +38,7 @@ ui<- navbarPage(
     
     #tab 2: compare variables, tab_variables
    navbarMenu(
-  "Compare Variables",
+  "Analyse Relationships Between Variables",
   tab_compare_pair_ui(),
   tab_compare_numeric3d_ui(),
   ),
