@@ -15,21 +15,18 @@ tab_home_ui <- function(){
         commonly prescribed medication for the treatment of heart failure; however, there was 
         considerable uncertainty surrounding its safety and efficacy."),
     
-    h3("Details Regarding the Dataset"),
+    h2("Details Regarding the Dataset"),
     p("The DIG Dataset consists of baseline and outcome data from the main DIG trial, heart failure patients (6800 patients in the dataset) meeting 
       the eligibility criterion and whose ejection fraction was 45% or less were randomized to recieve either a placebo or digoxin.
       Outcomes assessed in the trial included: cardiovascular mortality, hospitalization or death from worsening ehart failure,
       hospitalization due to other cardiovascular causes and hospitalization due to non-cardiovasular disease"),
     
-    h4("Details of Each Tab"),
+    h2("Details of Each Tab"),
     p("In this ShinyApp, there are three tabs: 'Home', 'Compare Variables', and finally, 'Survival'. 
       The home tab allows the user to understand the distribution, description, and summary statistics of each variable, 
       while also giving the user to preview the dataset if they wish to do so. The Compare Variables tab allows the user to compare each varaible
       of the dataset, this ShinyApp has three options to compare two categorical variables, comapre two numerical variables, and finally
       to compare three numeric variables. Finally, the Survival tab, allows the user to perform survival analysis on the dataset to discover more insights about the DIG Trial."),
-    
-    h4("The Purpose of this ShinyApp"),
-    p("Is to allow the user to explore the data in relation to the DIG Trial, and discover any new findings!"),
     
     h5("The Description of each Variable"),
     dataTableOutput("codebook")

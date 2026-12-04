@@ -152,7 +152,7 @@ tab_compare_server <- function(input,output){
     table_df <- as.data.frame(comparison_df())
     names(table_df) <- c(
       ifelse(input$cmp_var3 == "None", "Panel", input$cmp_var3),
-      input$cmp_var1, input$cmp_var2,"n", "percent_within_variable_1"
+      input$cmp_var1, input$cmp_var2,"Number of Patients", "Percentage (%)"
     )
     table_df
   })
