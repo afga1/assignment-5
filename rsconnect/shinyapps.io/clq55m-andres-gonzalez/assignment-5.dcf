@@ -1,0 +1,14 @@
+name: assignment-5
+title: assignment-5
+username: clq55m-andres-gonzalez
+account: clq55m-andres-gonzalez
+server: shinyapps.io
+hostUrl: https://api.shinyapps.io/v1
+appId: 18589954
+appGuid:
+bundleId: 12905607
+url: https://clq55m-andres-gonzalez.shinyapps.io/assignment-5/
+version: 1
+asMultiple: FALSE
+asStatic: FALSE
+ignoredFiles: Obsolete/DIG.csv|Obsolete/ShinyApp_on_R_script.R|Obsolete/This is my assignment.qmd
